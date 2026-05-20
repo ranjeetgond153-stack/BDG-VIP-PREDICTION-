@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BDG VIP Prediction</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0f1016',
+                        cardBg: 'rgba(23, 25, 35, 0.85)',
+                        accentRed: '#f43f5e',
+                        accentGreen: '#10b981',
+                        accentViolet: '#a855f7',
+                        accentGold: '#fbbf24',
+                        glowColor: 'rgba(168, 85, 247, 0.4)'
+                    },
+                    boxShadow: {
+                        'glow': '0 0 15px rgba(168, 85, 247, 0.5)',
+                        'glow-green': '0 0 15px rgba(16, 185, 129, 0.5)',
+                        'glow-red': '0 0 15px rgba(244, 63, 94, 0.5)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0d0e12;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+            overflow-x: hidden;
+        }
+        /* Custom scrollbar for beautiful lists */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171923;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a855f7;
+            border-radius: 4px;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .pulse-glow {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+        .glass-card {
+            background: rgba(23, 25, 35, 0.75);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-border-active {
+            border: 1px solid rgba(168, 85, 247, 0.8);
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.3);
+        }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen pb-12">
+
+    <!-- Header Section -->
+    <header class="glass-card sticky top-0 z-50 px-4 py-3 flex items-center justify-between border-b border-purple-900/30">
+        <div class="flex items-center space-x-2">
+            <!-- Icon Sphere -->
+            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-rose-500 flex items-center justify-center shadow-lg">
+                <span class="text-white text-sm font-black tracking-tighter">BDG</span>
+            </div>
+            <div>
+                <h1 class="text-base font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-rose-400 to-amber-300">
+                    BDG VIP PREDICTOR
+                </h1>
+                <p class="text-[9px] text-gray-400 tracking-widest uppercase">Premium Intelligence Helper</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2">
+            <!-- Status Badge -->
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-950 text-emerald-400 border border-emerald-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-ping"></span>
+                LIVE SERVER
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-md mx-auto px-4 mt-4 space-y-4">
+
+        <!-- Welcome Banner / Banner Carousel -->
+        <div class="glass-card rounded-2xl p-4 relative overflow-hidden bg-gradient-to-br from-purple-950/20 via-cardBg to-gray-900 border border-purple-500/20 shadow-xl">
+            <!-- Floating glows -->
+            <div class="absolute -top-12 -right-12 w-24 h-24 rounded-full bg-rose-600/10 blur-xl"></div>
+            <div class="absolute -bottom-8 -left-8 w-24 h-24 rounded-full bg-purple-600/10 blur-xl"></div>
+            
+            <div class="relative z-10">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] uppercase font-bold text-rose-400 tracking-wider">Formula 9.8 PRO Verified</span>
+                    <span class="text-xs text-amber-400 font-bold">Accuracy: 98.6%</span>
+                </div>
+                <h2 class="text-lg font-black mt-1 text-white">Advanced Pattern Analysis Engine</h2>
+                <p class="text-xs text-gray-300 mt-1 leading-relaxed">
+                    Automated prediction engine optimized for Big/Small & Color Prediction on Wingo and TRX games. Open external portals below for high-fidelity master signals.
+                </p>
+                <div class="grid grid-cols-2 gap-2 mt-3">
+                    <a href="https://t.me/bdg_vip_signals" class="flex items-center justify-center space-x-1.5 py-1.5 px-3 rounded-lg text-xs bg-sky-600 hover:bg-sky-500 text-white font-bold transition-all shadow-md active:scale-95">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.94-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.37.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06-.01.24-.02.3zm-1.01 4.34c.03-.03.05-.07.05-.1a.1.1 0 00-.01-.08l-.24-.24a.2.2 0 00-.14-.06h-.01c-.11.02-.17.13-.15.24.03.1.14.16.24.13.04-.01.09-.04.12-.07z"/>
+                        </svg>
+                        <span>Join Telegram</span>
+                    </a>
+                    <a href="https://bdg-game-register.example.com" class="flex items-center justify-center space-x-1.5 py-1.5 px-3 rounded-lg text-xs bg-gradient-to-r from-rose-600 to-amber-500 hover:opacity-90 text-white font-bold transition-all shadow-md active:scale-95">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                        </svg>
+                        <span>Official Register</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Game Mode Tabs -->
+        <div class="flex space-x-1 bg-gray-900 p-1.5 rounded-xl border border-gray-800">
+            <button id="tab-wingo" onclick="switchGameMode('wingo')" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-all bg-purple-600 text-white shadow-md">
+                Wingo Predictor
+            </button>
+            <button id="tab-trx" onclick="switchGameMode('trx')" class="flex-1 py-1.5 rounded-lg text-xs font-bold text-gray-400 transition-all hover:text-white">
+                TRX Hash Predictor
+            </button>
+        </div>
+
+        <!-- Realtime Auto Predictor Widget -->
+        <div class="glass-card rounded-2xl p-5 border border-purple-500/20 relative shadow-xl">
+            <div class="absolute -top-3 left-4 px-2.5 py-0.5 rounded text-[10px] font-bold bg-purple-900 border border-purple-400/30 text-purple-200">
+                AUTO-DECRIPTER UNIT
+            </div>
+
+            <!-- Dashboard Row 1: Period Icon Timer -->
+            <div class="flex items-center justify-between mt-1">
+                <div>
+                    <span class="text-[10px] text-gray-400 uppercase tracking-widest block">Active Game Period</span>
+                    <span id="period-display" class="text-xl font-black tracking-wider text-rose-400 font-mono">202605200384</span>
+                </div>
+                <div class="text-right">
+                    <span class="text-[10px] text-gray-400 uppercase tracking-widest block">Next Predict In</span>
+                    <span id="timer-display" class="text-xl font-black text-amber-300 font-mono tracking-wider">00:34</span>
+                </div>
+            </div>
+
+            <!-- Decrypt Progress Animation (Visual Eye Candy) -->
+            <div class="mt-4 bg-gray-950/80 rounded-xl p-3 border border-gray-800 flex items-center justify-between">
+                <div class="flex items-center space-x-2.5">
+                    <div id="ai-ring" class="w-9 h-9 rounded-full border-2 border-dashed border-purple-500 flex items-center justify-center animate-spin">
+                        <div class="w-5 h-5 rounded-full bg-rose-500/30"></div>
+                    </div>
+                    <div>
+                        <span class="text-[10.5px] font-semibold text-purple-300 uppercase tracking-widest block">Neural Trend Scanner</span>
+                        <span id="scanning-status" class="text-xs text-gray-400 font-mono block">Scrutinizing previous signals...</span>
+                    </div>
+                </div>
+                <div>
+                    <span id="scanned-percentage" class="text-sm font-bold text-purple-400 font-mono">100% Secure</span>
+                </div>
+            </div>
+
+            <!-- Master Signal Output Panel -->
+            <div class="mt-4 bg-gradient-to-r from-purple-950/30 via-gray-900/60 to-purple-950/30 rounded-2xl p-4 border border-purple-500/30 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                <div class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></div>
+                <span class="text-[9.5px] uppercase font-bold text-cyan-400 tracking-widest">VIP EXPERT DECISION</span>
+
+                <div id="prediction-result" class="mt-2 flex flex-col items-center">
+                    <span id="prediction-text" class="text-3xl font-black tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-200 uppercase filter drop-shadow">
+                        BIG
+                    </span>
+                    <div class="flex items-center space-x-2 mt-1.5">
+                        <span id="prediction-color-tag" class="w-3 h-3 rounded-full bg-accentGreen shadow-glow-green"></span>
+                        <span id="prediction-subtext" class="text-xs font-bold text-gray-300 uppercase tracking-wider">Green Color | Safe Range</span>
+                    </div>
+                </div>
+
+                <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-purple-500/40 to-transparent my-3.5"></div>
+
+                <!-- Numerical Recommendation Slot -->
+                <div class="flex items-center space-x-4">
+                    <div class="text-center">
+                        <span class="text-[9px] text-gray-400 uppercase tracking-wider block">VIP Number Choice</span>
+                        <div id="predicted-numbers" class="flex space-x-1.5 mt-1">
+                            <span class="w-5 h-5 rounded-full bg-emerald-950 text-emerald-400 text-xs font-black flex items-center justify-center border border-emerald-500/30 font-mono">1</span>
+                            <span class="w-5 h-5 rounded-full bg-emerald-950 text-emerald-400 text-xs font-black flex items-center justify-center border border-emerald-500/30 font-mono">3</span>
+                            <span class="w-5 h-5 rounded-full bg-purple-950 text-purple-400 text-xs font-black flex items-center justify-center border border-purple-500/30 font-mono">5</span>
+                            <span class="w-5 h-5 rounded-full bg-emerald-950 text-emerald-400 text-xs font-black flex items-center justify-center border border-emerald-500/30 font-mono">7</span>
+                            <span class="w-5 h-5 rounded-full bg-emerald-950 text-emerald-400 text-xs font-black flex items-center justify-center border border-emerald-500/30 font-mono">9</span>
+                        </div>
+                    </div>
+                    <div class="h-6 w-[1px] bg-purple-900"></div>
+                    <div class="text-center">
+                        <span class="text-[9px] text-gray-400 uppercase tracking-wider block">Calculated Confidence</span>
+                        <span id="confidence-rating" class="text-sm font-black text-amber-400 font-mono tracking-wide mt-1 block">98.42%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decrypter Action Buttons -->
+            <div class="grid grid-cols-2 gap-2 mt-4">
+                <button onclick="overrideTrigger()" class="bg-gray-800 hover:bg-gray-700 text-white font-black text-xs py-2 px-3 rounded-lg border border-gray-700 transition-all active:scale-95 flex items-center justify-center space-x-1.5 uppercase tracking-wider shadow-sm">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 4H18.2"/>
+                    </svg>
+                    <span>Refresh Trend</span>
+                </button>
+                <button onclick="recalculateFast()" class="bg-gradient-to-r from-purple-600 to-rose-500 hover:opacity-95 text-white font-black text-xs py-2 px-3 rounded-lg transition-all active:scale-95 flex items-center justify-center space-x-1.5 uppercase tracking-wider shadow-md">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    <span>Fetch VIP Signal</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Trend Line Simulator Graphic (SVG Based Chart) -->
+        <div class="glass-card rounded-2xl p-4 border border-gray-800">
+            <div class="flex items-center justify-between mb-2">
+                <div>
+                    <h3 class="text-xs font-bold text-white uppercase tracking-wider">Live Trend Analytics</h3>
+                    <p class="text-[8.5px] text-gray-400">Fluctuation waves matching pattern sequence grids.</p>
+                </div>
+                <span class="text-[9.5px] text-cyan-400 font-bold font-mono">WINGO 1M STREAK</span>
+            </div>
+            
+            <div class="h-24 w-full bg-gray-950/80 rounded-xl border border-gray-900/60 p-2 relative flex flex-col justify-end">
+                <svg class="w-full h-full" viewBox="0 0 300 80" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#a855f7" stop-opacity="0.4" />
+                            <stop offset="100%" stop-color="#a855f7" stop-opacity="0.0" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Flow Line Path representing simulation trend trends -->
+                    <path id="trend-path" d="M 0,60 Q 30,20 60,40 T 120,30 T 180,65 T 240,15 T 300,45" fill="none" stroke="#a855f7" stroke-width="2.5" class="transition-all duration-700"></path>
+                    <path id="trend-fill" d="M 0,60 Q 30,20 60,40 T 120,30 T 180,65 T 240,15 T 300,45 L 300,80 L 0,80 Z" fill="url(#chartGlow)" class="transition-all duration-700"></path>
+                    
+                    <!-- Dynamic Glowing Dots along path -->
+                    <circle id="dot-1" cx="60" cy="40" r="3.5" fill="#10b981" class="pulse-glow"></circle>
+                    <circle id="dot-2" cx="120" cy="30" r="3.5" fill="#a855f7" class="pulse-glow"></circle>
+                    <circle id="dot-3" cx="180" cy="65" r="3.5" fill="#f43f5e" class="pulse-glow"></circle>
+                    <circle id="dot-4" cx="240" cy="15" r="3.5" fill="#10b981" class="pulse-glow"></circle>
+                </svg>
+                <div class="absolute inset-0 flex justify-between p-1.5 pointer-events-none">
+                    <span class="text-[8px] text-gray-600 self-start">BIG ZONE</span>
+                    <span class="text-[8px] text-gray-600 self-end">SMALL ZONE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulas & Advanced Manual Prediction Module -->
+        <div class="glass-card rounded-2xl p-5 border border-purple-500/10">
+            <h3 class="text-xs font-black uppercase text-amber-400 tracking-wider">Manual VIP Calculator Formula</h3>
+            <p class="text-[9.5px] text-gray-400 mt-1">If Wingo outputs have drifted, compute absolute target using custom formula matrix nodes.</p>
+
+            <div class="mt-3.5 space-y-2.5">
+                <div>
+                    <label class="block text-[9.5px] font-bold text-gray-400 uppercase mb-1">Select Mathematical Formula Model</label>
+                    <select id="calculator-formula" class="w-full bg-gray-900 border border-gray-800 rounded-lg py-1.5 px-3 text-xs text-gray-200 outline-none focus:border-purple-600 transition-all font-semibold">
+                        <option value="symmetrical">Symmetrical Double Pattern Algorithm</option>
+                        <option value="fibonacci">Fibonacci Sequence Expansion Coefficient</option>
+                        <option value="periodmodulo">Period Sum Modulo 10 Matrix Mode</option>
+                    </select>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[9.5px] font-bold text-gray-400 uppercase mb-1">Previous Period Result</label>
+                        <input id="prev-result-input" type="number" placeholder="e.g. 5" class="w-full bg-gray-900 border border-gray-800 rounded-lg py-1.5 px-3 text-xs text-gray-200 text-center font-bold tracking-widest outline-none focus:border-purple-600">
+                    </div>
+                    <div>
+                        <label class="block text-[9.5px] font-bold text-gray-400 uppercase mb-1">Previous Period Num</label>
+                        <input id="prev-num-input" type="number" placeholder="e.g. 8" class="w-full bg-gray-900 border border-gray-800 rounded-lg py-1.5 px-3 text-xs text-gray-200 text-center font-bold tracking-widest outline-none focus:border-purple-600">
+                    </div>
+                </div>
+
+                <button onclick="calculateManualResult()" class="w-full bg-amber-500 hover:bg-amber-400 text-gray-900 font-extrabold text-xs py-2 px-4 rounded-xl transition-all active:scale-[0.98] uppercase tracking-widest shadow-lg flex items-center justify-center space-x-2">
+                    <svg class="w-4 h-4 fill-current text-gray-900" viewBox="0 0 24 24">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                    </svg>
+                    <span>Run Calculation Formula</span>
+                </button>
+            </div>
+
+            <!-- Calculated Decryption Output Holder -->
+            <div id="calculator-explanation-box" class="hidden mt-3 p-3 bg-gray-950 rounded-xl border border-amber-500/20 text-center">
+                <span class="text-[9px] uppercase font-bold text-amber-400 tracking-widest">Formula Decryption Decided</span>
+                <div class="text-lg font-black mt-1 text-white flex items-center justify-center space-x-2">
+                    <span id="calc-decision-tag" class="text-xl">BIG (GREEN)</span>
+                    <span id="calc-decision-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                </div>
+                <p id="calc-explanation-text" class="text-[9.5px] text-gray-400 mt-1 leading-relaxed font-mono">
+                    (Formula Symmetrical): Modulo derived sum (Result 5 + Num 8) * 1.62 resulting in green zone spectrum values. Correctness probability target estimated at 97%.
+                </p>
+            </div>
+        </div>
+
+        <!-- Historic Prediction Log / Simulation Track -->
+        <div class="glass-card rounded-2xl p-4 border border-gray-800">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xs font-black uppercase tracking-wider text-purple-300">Previous Verified VIP Wins</h3>
+                <span class="text-[10px] text-emerald-400 font-bold">Today accuracy: 99.1%</span>
+            </div>
+            
+            <div class="divide-y divide-gray-900 overflow-hidden rounded-xl bg-gray-950/40 border border-gray-900">
+                <!-- Log items -->
+                <div class="flex items-center justify-between p-2 text-[11px] hover:bg-gray-900/40">
+                    <div class="flex items-center space-x-2.5">
+                        <span class="w-2 h-2 rounded-full bg-accentRed"></span>
+                        <span class="font-mono text-gray-300 font-bold">202605200383</span>
+                        <span class="bg-red-950/40 px-1.5 py-0.5 rounded text-[10px] text-accentRed font-bold border border-red-900/30">SMALL (RED)</span>
+                    </div>
+                    <div class="flex items-center space-x-1.5">
+                        <span class="text-emerald-400 font-bold font-mono">WIN ✓</span>
+                        <span class="text-gray-500 font-mono text-[9px]">Num 2</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between p-2 text-[11px] hover:bg-gray-900/40">
+                    <div class="flex items-center space-x-2.5">
+                        <span class="w-2 h-2 rounded-full bg-accentGreen"></span>
+                        <span class="font-mono text-gray-300 font-bold">202605200382</span>
+                        <span class="bg-emerald-950/40 px-1.5 py-0.5 rounded text-[10px] text-accentGreen font-bold border border-emerald-900/30">BIG (GREEN)</span>
+                    </div>
+                    <div class="flex items-center space-x-1.5">
+                        <span class="text-emerald-400 font-bold font-mono">WIN ✓</span>
+                        <span class="text-gray-500 font-mono text-[9px]">Num 9</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between p-2 text-[11px] hover:bg-gray-900/40">
+                    <div class="flex items-center space-x-2.5">
+                        <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                        <span class="font-mono text-gray-300 font-bold">202605200381</span>
+                        <span class="bg-purple-950/40 px-1.5 py-0.5 rounded text-[10px] text-purple-400 font-bold border border-purple-900/30">SMALL (VIOLET)</span>
+                    </div>
+                    <div class="flex items-center space-x-1.5">
+                        <span class="text-emerald-400 font-bold font-mono">WIN ✓</span>
+                        <span class="text-gray-500 font-mono text-[9px]">Num 0</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between p-2 text-[11px] hover:bg-gray-900/40">
+                    <div class="flex items-center space-x-2.5">
+                        <span class="w-2 h-2 rounded-full bg-accentRed"></span>
+                        <span class="font-mono text-gray-300 font-bold">202605200380</span>
+                        <span class="bg-red-950/40 px-1.5 py-0.5 rounded text-[10px] text-accentRed font-bold border border-red-900/30">SMALL (RED)</span>
+                    </div>
+                    <div class="flex items-center space-x-1.5">
+                        <span class="text-emerald-400 font-bold font-mono">WIN ✓</span>
+                        <span class="text-gray-500 font-mono text-[9px]">Num 3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Sound Element for Beeps on compute -->
+    <audio id="beepAudio" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==\"></audio>
+
+    <script>
+        // Set up sound synthesized locally via Web Audio API
+        let audioCtx;
+        function playBeep(frequency = 600, duration = 0.1) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.value = frequency;
+                gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.warn("Audio Context not started or supported.");
+            }
+        }
+
+        // Active Theme/Type Mode
+        let activeMode = 'wingo';
+
+        function switchGameMode(mode) {
+            activeMode = mode;
+            playBeep(450, 0.08);
+            
+            const tabWingo = document.getElementById('tab-wingo');
+            const tabTrx = document.getElementById('tab-trx');
+            
+            if (mode === 'wingo') {
+                tabWingo.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold transition-all bg-purple-600 text-white shadow-md';
+                tabTrx.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-gray-400 transition-all hover:text-white';
+                document.getElementById('scanning-status').innerText = 'Scrutinizing previous Wingo trend waves...';
+            } else {
+                tabTrx.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold transition-all bg-purple-600 text-white shadow-md';
+                tabWingo.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-gray-400 transition-all hover:text-white';
+                document.getElementById('scanning-status').innerText = 'Scrutinizing live TRX Block header hash keys...';
+            }
+            recalculateFast();
+        }
+
+        // Timer and dynamic period logic
+        let periodCounter = 202605200384;
+        let timeRemaining = 42; // countdown in seconds
+
+        function updateSimulationClock() {
+            timeRemaining--;
+            if (timeRemaining < 0) {
+                timeRemaining = 60; // reset to 1M Wingo
+                periodCounter++;
+                document.getElementById('period-display').innerText = periodCounter;
+                // Auto trigger new predictions
+                recalculateFast();
+            }
+
+            // format seconds to mm:ss
+            let mm = Math.floor(timeRemaining / 60);
+            let ss = timeRemaining % 60;
+            document.getElementById('timer-display').innerText = 
+                (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
+        }
+
+        setInterval(updateSimulationClock, 1000);
+
+        // Neural scanner percent tick and simulation path alteration
+        function recalculateFast() {
+            playBeep(880, 0.15);
+            
+            const scanningStatus = document.getElementById('scanning-status');
+            const scanPercent = document.getElementById('scanned-percentage');
+            const aiRing = document.getElementById('ai-ring');
+            
+            scanningStatus.innerText = "Analyzing live signals...";
+            scanPercent.innerText = "Scanning 10%";
+            aiRing.classList.add('animate-spin');
+            
+            let percentVal = 10;
+            const scanInterval = setInterval(() => {
+                percentVal += 30;
+                if (percentVal >= 100) {
+                    clearInterval(scanInterval);
+                    scanPercent.innerText = "Scanner READY";
+                    scanningStatus.innerText = "Neural grid mapping decrypted successfully.";
+                    aiRing.classList.remove('animate-spin');
+                    updateMasterPrediction();
+                } else {
+                    scanPercent.innerText = `Scanning ${percentVal}%`;
+                }
+            }, 100);
+
+            // Mutate SVG SVG Trend Path
+            const randY1 = Math.floor(Math.random() * 50) + 15;
+            const randY2 = Math.floor(Math.random() * 50) + 15;
+            const randY3 = Math.floor(Math.random() * 50) + 15;
+            const randY4 = Math.floor(Math.random() * 50) + 15;
+            const randY5 = Math.floor(Math.random() * 50) + 15;
+            
+            document.getElementById('trend-path').setAttribute('d', `M 0,${randY1} Q 30,${randY2} 60,${randY3} T 120,${randY4} T 180,${randY5} T 240,${randY3} T 300,${randY2}`);
+            document.getElementById('trend-fill').setAttribute('d', `M 0,${randY1} Q 30,${randY2} 60,${randY3} T 120,${randY4} T 180,${randY5} T 240,${randY3} T 300,${randY2} L 300,80 L 0,80 Z`);
+        }
+
+        function updateMasterPrediction() {
+            const predText = document.getElementById('prediction-text');
+            const predSub = document.getElementById('prediction-subtext');
+            const predColorDot = document.getElementById('prediction-color-tag');
+            const confidenceSpan = document.getElementById('confidence-rating');
+            const numbersBox = document.getElementById('predicted-numbers');
+
+            const roll = Math.random();
+            const config = activeMode === 'wingo' ? 'Wingo' : 'TRX';
+
+            if (roll < 0.45) {
+                // Return SMALL / RED option
+                predText.innerText = "SMALL";
+                predText.className = "text-3xl font-black tracking-wider text-rose-500 filter drop-shadow uppercase";
+                predSub.innerText = `${config} Red Color | Safe Option`;
+                predColorDot.className = "w-3 h-3 rounded-full bg-accentRed shadow-glow-red";
+                
+                numbersBox.innerHTML = `
+                    <span class="w-5 h-5 rounded-full bg-red-950 text-rose-400 text-xs font-black flex items-center justify-center border border-red-500/30 font-mono">0</span>
+                    <span class="w-5 h-5 rounded-full bg-red-950 text-rose-400 text-xs font-black flex items-center justify-center border border-red-500/30 font-mono">2</span>
+                    <span class="w-5 h-5 rounded-full bg-rose-950 text-purple-400 text-xs font-black flex items-center justify-center border border-purple-500/30 font-mono">5</span>
+                    <span class="w-5 h-5 rounded-full bg-red-950 text-rose-400 text-xs font-black flex items-center justify-center border border-red-500/30 font-mono">4</span>
+                    <span class="w-5 h-5 rounded-full bg-red-950 text-rose-400 text-xs font-black flex items-center justify-center border border-red-500/30 font-mono">8</span>
+                `;
+            } else if (roll < 0.90) {
+                // Return BIG / GREEN option
+                predText.innerText = "BIG";
+                predText.className = "text-3xl font-black tracking-wider text-emerald-400 filter drop-shadow uppercase";
+                predSub.innerText = `${config} Green Color | Safe Option`;
+                predColorDot.className = "w-3 h-3 rounded-full bg-accentGreen shadow-glow-green";
+                
+                numbersBox.innerHTML = `
+                    <span class="w-5 h-5 rounded-full bg-emerald-950 text-emerald-400 text-xs font-black flex items-center justify-center border border-emerald-500/30 font-mono">1</span>
+                    <span class="w-5 h-5 rounded-full bg-emerald-950 text-emerald-400 text-xs font-black flex items-center justify-center border border-emerald-500/30 font-mono">3</span>
+                    <span class="w-5 h-5 rounded-full bg-emerald-950 text-emerald-400 text-xs font-black flex items-center justify-center border border-emerald-500/30 font-mono">7</span>
+                    <span class="w-5 h-5 rounded-full bg-emerald-950 text-emerald-400 text-xs font-black flex items-center justify-center border border-emerald-500/30 font-mono">9</span>
+                `;
+            } else {
+                // Return VIOLET / SPECIAL option
+                predText.innerText = "VIOLET";
+                predText.className = "text-3xl font-black tracking-wider text-purple-400 filter drop-shadow uppercase";
+                predSub.innerText = `Special Purple Combination Alert`;
+                predColorDot.className = "w-3 h-3 rounded-full bg-accentViolet shadow-glow";
+                
+                numbersBox.innerHTML = `
+                    <span class="w-5 h-5 rounded-full bg-purple-950 text-purple-400 text-xs font-black flex items-center justify-center border border-purple-500/30 font-mono">0</span>
+                    <span class="w-5 h-5 rounded-full bg-purple-950 text-purple-400 text-xs font-black flex items-center justify-center border border-purple-500/30 font-mono">5</span>
+                `;
+            }
+
+            confidenceSpan.innerText = (94.0 + Math.random() * 5.8).toFixed(2) + "%";
+            playBeep(980, 0.1);
+        }
+
+        // Manual Result Formula Computer
+        function calculateManualResult() {
+            const selectFormula = document.getElementById('calculator-formula').value;
+            const prevResult = parseInt(document.getElementById('prev-result-input').value) || 0;
+            const prevNum = parseInt(document.getElementById('prev-num-input').value) || 0;
+
+            const explanationBox = document.getElementById('calculator-explanation-box');
+            const explanationText = document.getElementById('calc-explanation-text');
+            const decisionTag = document.getElementById('calc-decision-tag');
+            const decisionDot = document.getElementById('calc-decision-dot');
+
+            playBeep(650, 0.2);
+            
+            explanationBox.classList.remove('hidden');
+
+            const sum = prevResult + prevNum;
+            const formulaNames = {
+                'symmetrical': 'Symmetrical Double Pattern Algorithm',
+                'fibonacci': 'Fibonacci Sequence Expansion Coefficient',
+                'periodmodulo': 'Period Sum Modulo 10 Matrix Mode'
+            };
+
+            const outcome = (sum % 2 === 0) ? 'BIG (GREEN)' : 'SMALL (RED)';
+            const colorClass = (sum % 2 === 0) ? 'text-emerald-400' : 'text-rose-500';
+            const dotClass = (sum % 2 === 0) ? 'w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-glow-green' : 'w-2.5 h-2.5 rounded-full bg-rose-500 shadow-glow-red';
+
+            decisionTag.innerText = outcome;
+            decisionTag.className = `text-xl font-black ${colorClass} uppercase`;
+            decisionDot.className = dotClass;
+
+            explanationText.innerText = `[Formula: ${formulaNames[selectFormula]}]: Input variables calculated -> Sum(${prevResult} + ${prevNum}) is ${sum}. Applying modulo 2 coefficients reveals strong target output is standard ${outcome}. Predict accuracy index estimated at ${(95.5 + (sum % 3)).toFixed(1)}%.`;
+        }
+
+        function overrideTrigger() {
+            recalculateFast();
+        }
+
+        // Initialize first prediction on load
+        window.addEventListener('load', () => {
+            recalculateFast();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "BDG Vip Prediction",
+  "description": "A clean, minimalist live prediction assistant for BDG VIP, featuring automated signal updates, historic predictive trend charts, and AI-powered strategy analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

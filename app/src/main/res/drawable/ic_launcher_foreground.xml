@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer concentric prediction tracking ring -->
+    <path
+        android:strokeColor="#fbbf24"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M 54,24 A 30,30 0 1,1 53.99,24" />
+    <!-- Sub-ring -->
+    <path
+        android:strokeColor="#a855f7"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M 54,34 A 20,20 0 1,1 53.99,34" />
+    <!-- Central Glowing Star (Golden yellow) -->
+    <path
+        android:fillColor="#fbbf24"
+        android:pathData="M 54,36 L 57.5,45 L 67,45 L 59.5,51 L 62.5,61 L 54,55 L 45.5,61 L 48.5,51 L 41,45 L 50.5,45 Z" />
+    <!-- Mini dots around orbits representing color selections -->
+    <path
+        android:fillColor="#10b981"
+        android:pathData="M 54,24 A 3,3 0 1,1 53.9,24" />
+    <path
+        android:fillColor="#f43f5e"
+        android:pathData="M 24,54 A 3,3 0 1,1 23.9,54" />
+    <path
+        android:fillColor="#a855f7"
+        android:pathData="M 84,54 A 3,3 0 1,1 83.9,54" />
+</vector>
